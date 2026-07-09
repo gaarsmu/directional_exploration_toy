@@ -1,0 +1,66 @@
+# Python/cache/editor state
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Runtime logs and scheduler output
+*.log
+stdout.log
+stderr.log
+slurm-*.out
+slurm-*.err
+*.out
+*.err
+progress.jsonl
+
+# Model/checkpoint artifacts
+*.pt
+*.pth
+*.pkl
+*.ckpt
+*.safetensors
+model.*
+checkpoint*
+params_*.pkl
+
+# Debug / high-volume per-run artifacts
+debug_batch_step_*.csv
+distances_step_*.png
+encodings_step_*.png
+loss_history.csv
+coverage_history.csv
+report_coverage_history.csv
+experiment_summary.json
+loss_dynamics.png
+coverage_dynamics.png
+report_coverage_dynamics.png
+
+# Legacy/single-run output folders. Experiments should live in experiments/*.
+figures/
+figures_*/
+
+# Ignore experiment outputs by default. Experiment-level configs, jobs, and
+# aggregate outputs remain trackable via the negation rules below.
+experiments/*/*
+experiments/*/*/
+
+# Keep experiment definitions and batch-level accumulated results.
+!experiments/
+!experiments/*/
+!experiments/*/config.json
+!experiments/*/*.sh
+!experiments/*/batch_config.json
+!experiments/*/batch_summary.json
+!experiments/*/*comparison*.csv
+!experiments/*/*comparison*.png
+!experiments/*/report_coverage_*.png
+!experiments/*/report_coverage_comparison.csv
+!experiments/*/room_coverage_comparison.png
+!experiments/*/batch_summary.json
+
+# Keep source notebooks unless explicitly placed in ignored output folders above.
+!*.ipynb

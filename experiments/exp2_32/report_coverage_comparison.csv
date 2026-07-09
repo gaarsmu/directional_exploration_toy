@@ -1,0 +1,151 @@
+algorithm,step,mean_recent_nonzero_states,std_recent_nonzero_states,mean_total_covered_states,std_total_covered_states,num_runs
+Covariance directions + progress reset,36000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,52000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,68000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,84000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,100000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,116000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,132000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,148000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,164000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,180000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,196000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,212000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,228000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,244000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,260000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,276000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,292000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,308000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,324000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,340000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,356000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,372000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,388000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,404000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,420000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,436000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,452000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,468000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,484000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions + progress reset,500000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,36000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,52000.0,30.875,2.0879116360612584,32.0,0.0,8.0
+Covariance directions,68000.0,30.5,1.9364916731037085,32.0,0.0,8.0
+Covariance directions,84000.0,31.0,1.8027756377319946,32.0,0.0,8.0
+Covariance directions,100000.0,31.125,1.2686114456365274,32.0,0.0,8.0
+Covariance directions,116000.0,30.75,1.713913650100261,32.0,0.0,8.0
+Covariance directions,132000.0,30.0,2.8722813232690143,32.0,0.0,8.0
+Covariance directions,148000.0,30.5,1.5811388300841898,32.0,0.0,8.0
+Covariance directions,164000.0,31.5,1.3228756555322954,32.0,0.0,8.0
+Covariance directions,180000.0,31.125,1.3635890143294642,32.0,0.0,8.0
+Covariance directions,196000.0,31.125,1.0532687216470449,32.0,0.0,8.0
+Covariance directions,212000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Covariance directions,228000.0,31.5,0.7071067811865476,32.0,0.0,8.0
+Covariance directions,244000.0,31.625,0.6959705453537527,32.0,0.0,8.0
+Covariance directions,260000.0,31.125,1.3635890143294642,32.0,0.0,8.0
+Covariance directions,276000.0,30.875,1.964529205687714,32.0,0.0,8.0
+Covariance directions,292000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Covariance directions,308000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Covariance directions,324000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,340000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Covariance directions,356000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,372000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,388000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,404000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,420000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,436000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Covariance directions,452000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Covariance directions,468000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,484000.0,32.0,0.0,32.0,0.0,8.0
+Covariance directions,500000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,36000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,52000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,68000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,84000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,100000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,116000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,132000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,148000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,164000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,180000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,196000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,212000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,228000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,244000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,260000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,276000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,292000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,308000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,324000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,340000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,356000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,372000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,388000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,404000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,420000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,436000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,452000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,468000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,484000.0,32.0,0.0,32.0,0.0,8.0
+Random directions + progress reset,500000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,36000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,52000.0,31.5,1.3228756555322954,32.0,0.0,8.0
+Random directions,68000.0,31.125,2.315032397181517,32.0,0.0,8.0
+Random directions,84000.0,31.75,0.6614378277661477,32.0,0.0,8.0
+Random directions,100000.0,31.375,1.3169567191065923,32.0,0.0,8.0
+Random directions,116000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Random directions,132000.0,31.75,0.6614378277661477,32.0,0.0,8.0
+Random directions,148000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,164000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,180000.0,31.75,0.6614378277661477,32.0,0.0,8.0
+Random directions,196000.0,31.25,1.299038105676658,32.0,0.0,8.0
+Random directions,212000.0,31.5,1.3228756555322954,32.0,0.0,8.0
+Random directions,228000.0,31.125,1.2686114456365274,32.0,0.0,8.0
+Random directions,244000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Random directions,260000.0,31.875,0.33071891388307384,32.0,0.0,8.0
+Random directions,276000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,292000.0,31.75,0.6614378277661477,32.0,0.0,8.0
+Random directions,308000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,324000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,340000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,356000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,372000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,388000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,404000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,420000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,436000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,452000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,468000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,484000.0,32.0,0.0,32.0,0.0,8.0
+Random directions,500000.0,32.0,0.0,32.0,0.0,8.0
+SUN,36000.0,32.0,0.0,32.0,0.0,8.0
+SUN,52000.0,14.875,5.2544623892459255,32.0,0.0,8.0
+SUN,68000.0,17.0,0.5,32.0,0.0,8.0
+SUN,84000.0,15.0,4.924428900898052,32.0,0.0,8.0
+SUN,100000.0,15.0,4.924428900898052,32.0,0.0,8.0
+SUN,116000.0,15.0,4.924428900898052,32.0,0.0,8.0
+SUN,132000.0,15.125,4.594493987372276,32.0,0.0,8.0
+SUN,148000.0,15.0,4.55521678957215,32.0,0.0,8.0
+SUN,164000.0,14.875,4.88460592064498,32.0,0.0,8.0
+SUN,180000.0,14.875,4.88460592064498,32.0,0.0,8.0
+SUN,196000.0,14.875,4.88460592064498,32.0,0.0,8.0
+SUN,212000.0,14.875,4.88460592064498,32.0,0.0,8.0
+SUN,228000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,244000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,260000.0,14.125,7.7368840627218916,32.0,0.0,8.0
+SUN,276000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,292000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,308000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,324000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,340000.0,13.125,6.43112548470328,32.0,0.0,8.0
+SUN,356000.0,13.125,6.43112548470328,32.0,0.0,8.0
+SUN,372000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,388000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,404000.0,13.0,6.363961030678928,32.0,0.0,8.0
+SUN,420000.0,12.875,6.313428149587195,32.0,0.0,8.0
+SUN,436000.0,12.875,6.313428149587195,32.0,0.0,8.0
+SUN,452000.0,12.875,6.313428149587195,32.0,0.0,8.0
+SUN,468000.0,12.875,6.313428149587195,32.0,0.0,8.0
+SUN,484000.0,12.875,6.313428149587195,32.0,0.0,8.0
+SUN,500000.0,12.875,6.313428149587195,32.0,0.0,8.0

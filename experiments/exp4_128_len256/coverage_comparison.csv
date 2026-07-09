@@ -1,0 +1,43 @@
+algorithm,step,mean_coverage,std_coverage,num_runs,mean_left_first_step,mean_right_first_step
+Covariance directions + progress reset + IQE,0.0,1.0,0.0,8.0,99956.0,75770.0
+Covariance directions + progress reset + IQE,50000.0,75.0,4.123105625617661,8.0,99956.0,75770.0
+Covariance directions + progress reset + IQE,100000.0,124.75,2.6339134382131846,8.0,99956.0,75770.0
+Covariance directions + progress reset + IQE,200000.0,128.0,0.0,8.0,99956.0,75770.0
+Covariance directions + progress reset + IQE,300000.0,128.0,0.0,8.0,99956.0,75770.0
+Covariance directions + progress reset + IQE,400000.0,128.0,0.0,8.0,99956.0,75770.0
+Covariance directions + progress reset + IQE,500000.0,128.0,0.0,8.0,99956.0,75770.0
+Random directions + progress reset + IQE,0.0,1.0,0.0,8.0,76762.0,72844.0
+Random directions + progress reset + IQE,50000.0,76.125,7.8491639682198,8.0,76762.0,72844.0
+Random directions + progress reset + IQE,100000.0,127.25,1.299038105676658,8.0,76762.0,72844.0
+Random directions + progress reset + IQE,200000.0,128.0,0.0,8.0,76762.0,72844.0
+Random directions + progress reset + IQE,300000.0,128.0,0.0,8.0,76762.0,72844.0
+Random directions + progress reset + IQE,400000.0,128.0,0.0,8.0,76762.0,72844.0
+Random directions + progress reset + IQE,500000.0,128.0,0.0,8.0,76762.0,72844.0
+Wang IQE covariance directions + progress reset,0.0,1.0,0.0,8.0,92436.0,80458.0
+Wang IQE covariance directions + progress reset,50000.0,74.75,4.548351349665063,8.0,92436.0,80458.0
+Wang IQE covariance directions + progress reset,100000.0,123.125,6.469882147303767,8.0,92436.0,80458.0
+Wang IQE covariance directions + progress reset,200000.0,128.0,0.0,8.0,92436.0,80458.0
+Wang IQE covariance directions + progress reset,300000.0,128.0,0.0,8.0,92436.0,80458.0
+Wang IQE covariance directions + progress reset,400000.0,128.0,0.0,8.0,92436.0,80458.0
+Wang IQE covariance directions + progress reset,500000.0,128.0,0.0,8.0,92436.0,80458.0
+Wang IQE covariance directions + natural + progress reset,0.0,1.0,0.0,8.0,87870.0,86800.0
+Wang IQE covariance directions + natural + progress reset,50000.0,74.75,4.548351349665063,8.0,87870.0,86800.0
+Wang IQE covariance directions + natural + progress reset,100000.0,126.75,1.920286436967152,8.0,87870.0,86800.0
+Wang IQE covariance directions + natural + progress reset,200000.0,128.0,0.0,8.0,87870.0,86800.0
+Wang IQE covariance directions + natural + progress reset,300000.0,128.0,0.0,8.0,87870.0,86800.0
+Wang IQE covariance directions + natural + progress reset,400000.0,128.0,0.0,8.0,87870.0,86800.0
+Wang IQE covariance directions + natural + progress reset,500000.0,128.0,0.0,8.0,87870.0,86800.0
+Wang IQE random directions + natural + progress reset,0.0,1.0,0.0,8.0,102072.0,75728.0
+Wang IQE random directions + natural + progress reset,50000.0,76.125,7.880950133074057,8.0,102072.0,75728.0
+Wang IQE random directions + natural + progress reset,100000.0,125.875,3.2572035551988456,8.0,102072.0,75728.0
+Wang IQE random directions + natural + progress reset,200000.0,128.0,0.0,8.0,102072.0,75728.0
+Wang IQE random directions + natural + progress reset,300000.0,128.0,0.0,8.0,102072.0,75728.0
+Wang IQE random directions + natural + progress reset,400000.0,128.0,0.0,8.0,102072.0,75728.0
+Wang IQE random directions + natural + progress reset,500000.0,128.0,0.0,8.0,102072.0,75728.0
+Wang IQE random directions + progress reset,0.0,1.0,0.0,8.0,85286.0,67798.0
+Wang IQE random directions + progress reset,50000.0,76.125,7.880950133074057,8.0,85286.0,67798.0
+Wang IQE random directions + progress reset,100000.0,126.5,3.968626966596886,8.0,85286.0,67798.0
+Wang IQE random directions + progress reset,200000.0,128.0,0.0,8.0,85286.0,67798.0
+Wang IQE random directions + progress reset,300000.0,128.0,0.0,8.0,85286.0,67798.0
+Wang IQE random directions + progress reset,400000.0,128.0,0.0,8.0,85286.0,67798.0
+Wang IQE random directions + progress reset,500000.0,128.0,0.0,8.0,85286.0,67798.0

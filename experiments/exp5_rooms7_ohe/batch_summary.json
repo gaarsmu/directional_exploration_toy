@@ -1,0 +1,30 @@
+{
+  "description": "Exp5 rooms7 OHE: compare IQE directional, QRL directional, and SUN ratio_check_future_v2 on Rooms-Labyrinth-7x7-v0. 8 seeds each. Total 1.5M steps, 50k random warm-up, learning starts at 10k, episode length 200.",
+  "include_patterns": [
+    "wang_iqe_gridworld_iqe_ohe_seed*",
+    "wang_iqe_gridworld_qrl_ohe_seed*"
+  ],
+  "num_experiments": 16,
+  "experiments": [
+    "wang_iqe_gridworld_iqe_ohe_seed0",
+    "wang_iqe_gridworld_iqe_ohe_seed1",
+    "wang_iqe_gridworld_iqe_ohe_seed2",
+    "wang_iqe_gridworld_iqe_ohe_seed3",
+    "wang_iqe_gridworld_iqe_ohe_seed4",
+    "wang_iqe_gridworld_iqe_ohe_seed5",
+    "wang_iqe_gridworld_iqe_ohe_seed6",
+    "wang_iqe_gridworld_iqe_ohe_seed7",
+    "wang_iqe_gridworld_qrl_ohe_seed0",
+    "wang_iqe_gridworld_qrl_ohe_seed1",
+    "wang_iqe_gridworld_qrl_ohe_seed2",
+    "wang_iqe_gridworld_qrl_ohe_seed3",
+    "wang_iqe_gridworld_qrl_ohe_seed4",
+    "wang_iqe_gridworld_qrl_ohe_seed5",
+    "wang_iqe_gridworld_qrl_ohe_seed6",
+    "wang_iqe_gridworld_qrl_ohe_seed7"
+  ],
+  "num_skipped_completed": 0,
+  "skipped_completed": [],
+  "num_failures": 0,
+  "failures": []
+}

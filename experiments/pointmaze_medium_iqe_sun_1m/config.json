@@ -1,0 +1,111 @@
+{
+  "description": "PointMaze medium fixed-start exploration comparison. IQE uses old single-goal training with max_q=150 and 300-step episodes. Compare natural IQE directions, learned IQE directions with random target directions, and SUN ratio_check_future_v2 with true maze-cell counts.",
+  "output_dir": ".",
+  "quiet": false,
+  "rerun_completed": false,
+  "max_parallel_gpu": 2,
+  "max_parallel_cpu": 8,
+  "gpu_devices": [0, 1],
+  "shared_args": {
+    "env_id": "medium",
+    "zones_path": "/scratch/work/mustafa3/directional_exploration_toy/pointmaze_zones_medium.json",
+    "total_time_steps": 1000000,
+    "warm_up_steps": 50000,
+    "learning_starts": 10000,
+    "n_eval": 100000,
+    "loss_report_steps": 1000,
+    "max_episode_steps": 300,
+    "fixed_start_x": 0.0,
+    "fixed_start_y": 0.0,
+    "quiet": true
+  },
+  "algorithms": [
+    {
+      "algorithm": "wang_iqe_pointmaze",
+      "resource_type": "gpu",
+      "name": "iqe_natural_{variant}_seed{seed}",
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "args": {
+        "n_envs": 16,
+        "buffer_size": 100000,
+        "train_batch_size": 128,
+        "hidden_dim": 128,
+        "encoding_dim": 12,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "learning_rate": 0.003,
+        "max_grad_norm": 1.0,
+        "max_q_value": 150,
+        "future_goal_fraction": 0.5,
+        "iqe_loss_mode": "single_goal",
+        "one_step_state_loss_weight": 1.0,
+        "direction_selection": "random",
+        "direction_mode": "natural",
+        "track_direction_progress": true,
+        "action_scale": 1.0,
+        "device": "auto"
+      },
+      "variants": [
+        {
+          "name": "single_goal"
+        }
+      ]
+    },
+    {
+      "algorithm": "wang_iqe_pointmaze",
+      "resource_type": "gpu",
+      "name": "iqe_learned_random_{variant}_seed{seed}",
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "args": {
+        "n_envs": 16,
+        "buffer_size": 100000,
+        "train_batch_size": 128,
+        "hidden_dim": 128,
+        "encoding_dim": 12,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "learning_rate": 0.003,
+        "max_grad_norm": 1.0,
+        "max_q_value": 150,
+        "future_goal_fraction": 0.5,
+        "iqe_loss_mode": "single_goal",
+        "one_step_state_loss_weight": 1.0,
+        "direction_selection": "random",
+        "direction_mode": "learned",
+        "track_direction_progress": true,
+        "action_scale": 1.0,
+        "device": "auto"
+      },
+      "variants": [
+        {
+          "name": "single_goal"
+        }
+      ]
+    },
+    {
+      "algorithm": "sun_pointmaze",
+      "resource_type": "cpu",
+      "name": "sun_ratio_check_future_v2_seed{seed}",
+      "seeds": [1, 2, 3, 4, 5, 6, 7, 8],
+      "args": {
+        "buffer_size": 1000000,
+        "batch_size": 128,
+        "sequence_length": 10,
+        "batch_size_visit": 16,
+        "sequence_length_visit": 16,
+        "batch_size_goal": 256,
+        "hidden_size": 64,
+        "learning_rate": 0.001,
+        "sun_config": "sun_ratio_check_future_v2",
+        "action_scale": 1.0,
+        "device": "cpu",
+        "progress_interval": 1000
+      },
+      "variants": [
+        {
+          "name": "default"
+        }
+      ]
+    }
+  ]
+}

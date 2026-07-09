@@ -1,0 +1,30 @@
+{
+  "description": "128-state comparison with episode length 256. Compare SUN, SUN+IQE, random and covariance directions, progress-reset variants, IQE progress-reset variants, and batched-IQE progress-reset variants. Actions are random for 50k steps, learning starts at 10k steps, total training is 500k steps, and each method uses 8 seeds.",
+  "include_patterns": [
+    "*iqe_batch_random_progress*",
+    "*iqe_batch_covariance_progress*"
+  ],
+  "num_experiments": 16,
+  "experiments": [
+    "mrn_iqe_batch_random_progress_seed0",
+    "mrn_iqe_batch_random_progress_seed1",
+    "mrn_iqe_batch_random_progress_seed2",
+    "mrn_iqe_batch_random_progress_seed3",
+    "mrn_iqe_batch_random_progress_seed4",
+    "mrn_iqe_batch_random_progress_seed5",
+    "mrn_iqe_batch_random_progress_seed6",
+    "mrn_iqe_batch_random_progress_seed7",
+    "mrn_iqe_batch_covariance_progress_seed0",
+    "mrn_iqe_batch_covariance_progress_seed1",
+    "mrn_iqe_batch_covariance_progress_seed2",
+    "mrn_iqe_batch_covariance_progress_seed3",
+    "mrn_iqe_batch_covariance_progress_seed4",
+    "mrn_iqe_batch_covariance_progress_seed5",
+    "mrn_iqe_batch_covariance_progress_seed6",
+    "mrn_iqe_batch_covariance_progress_seed7"
+  ],
+  "num_skipped_completed": 0,
+  "skipped_completed": [],
+  "num_failures": 0,
+  "failures": []
+}

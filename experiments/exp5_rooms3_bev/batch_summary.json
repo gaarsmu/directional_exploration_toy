@@ -1,0 +1,27 @@
+{
+  "description": "Exp5 rooms3 BEV: compare IQE directional and QRL directional on Rooms-Labyrinth-3x3-v0. 8 seeds each. Total 500k steps, 50k random warm-up, learning starts at 10k, episode length 50.",
+  "include_patterns": [],
+  "num_experiments": 16,
+  "experiments": [
+    "wang_iqe_gridworld_iqe_bev_seed0",
+    "wang_iqe_gridworld_iqe_bev_seed1",
+    "wang_iqe_gridworld_iqe_bev_seed2",
+    "wang_iqe_gridworld_iqe_bev_seed3",
+    "wang_iqe_gridworld_iqe_bev_seed4",
+    "wang_iqe_gridworld_iqe_bev_seed5",
+    "wang_iqe_gridworld_iqe_bev_seed6",
+    "wang_iqe_gridworld_iqe_bev_seed7",
+    "wang_iqe_gridworld_qrl_bev_seed0",
+    "wang_iqe_gridworld_qrl_bev_seed1",
+    "wang_iqe_gridworld_qrl_bev_seed2",
+    "wang_iqe_gridworld_qrl_bev_seed3",
+    "wang_iqe_gridworld_qrl_bev_seed4",
+    "wang_iqe_gridworld_qrl_bev_seed5",
+    "wang_iqe_gridworld_qrl_bev_seed6",
+    "wang_iqe_gridworld_qrl_bev_seed7"
+  ],
+  "num_skipped_completed": 0,
+  "skipped_completed": [],
+  "num_failures": 0,
+  "failures": []
+}

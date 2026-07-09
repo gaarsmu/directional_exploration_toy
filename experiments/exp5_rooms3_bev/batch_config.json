@@ -1,0 +1,107 @@
+{
+  "description": "Exp5 rooms3 BEV: compare IQE directional and QRL directional on Rooms-Labyrinth-3x3-v0. 8 seeds each. Total 500k steps, 50k random warm-up, learning starts at 10k, episode length 50.",
+  "quiet": true,
+  "max_parallel_gpu": 2,
+  "gpu_devices": [
+    0,
+    1
+  ],
+  "rerun_completed": false,
+  "shared_args": {
+    "env_id": "Gym-Gridworlds/Rooms-Labyrinth-3x3-v0",
+    "total_time_steps": 500000,
+    "warm_up_steps": 50000,
+    "learning_starts": 10000,
+    "n_eval": 100000,
+    "loss_report_steps": 1000,
+    "max_episode_steps": 50,
+    "room_grid_rows": 3,
+    "room_grid_cols": 3,
+    "quiet": true
+  },
+  "algorithms": [
+    {
+      "name": "iqe_bev_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "args": {
+        "agent": "wang_iqe",
+        "observation_type": "bev",
+        "encoder_architecture": "conv",
+        "n_envs": 16,
+        "debug_batch_size": 256,
+        "buffer_size": 100000,
+        "train_batch_size": 256,
+        "hidden_dim": 128,
+        "encoding_dim": 12,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "learning_rate": 0.003,
+        "max_grad_norm": 1.0,
+        "max_q_value": 50,
+        "encoding_layer_norm": true,
+        "future_goal_fraction": 0.5,
+        "direction_mode": "natural",
+        "direction_selection": "random",
+        "track_direction_progress": true,
+        "distance_eval_room_centers": true,
+        "distance_eval_max_states": 64,
+        "device": "auto"
+      }
+    },
+    {
+      "name": "qrl_bev_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "args": {
+        "agent": "qrl_directional",
+        "observation_type": "bev",
+        "encoder_architecture": "conv",
+        "n_envs": 16,
+        "debug_batch_size": 256,
+        "buffer_size": 100000,
+        "train_batch_size": 256,
+        "hidden_dim": 128,
+        "encoding_dim": 12,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "learning_rate": 0.003,
+        "max_grad_norm": 1.0,
+        "encoding_layer_norm": true,
+        "qrl_direction_mode": "learned",
+        "qrl_direction_weight": 1.0,
+        "qrl_dynamics_weight": 0.0,
+        "qrl_local_cost": 1.0,
+        "qrl_epsilon": 0.05,
+        "qrl_lagrange_init": 0.01,
+        "qrl_global_push_offset": 15.0,
+        "qrl_global_push_beta": 0.1,
+        "direction_selection": "random",
+        "track_direction_progress": true,
+        "distance_eval_room_centers": true,
+        "distance_eval_max_states": 64,
+        "device": "auto"
+      }
+    }
+  ]
+}

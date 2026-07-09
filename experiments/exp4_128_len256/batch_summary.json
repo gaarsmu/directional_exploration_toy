@@ -1,0 +1,30 @@
+{
+  "description": "Compare standard IQE directional exploration and Wang-style state-action IQE directional exploration on the 128-state line with episode length 256. Both random and covariance direction selection use progress resets. Actions are random for 50k steps, learning starts at 10k steps, total training is 500k steps, and each method uses 8 seeds.",
+  "include_patterns": [
+    "*wang_iqe_natural_random_progress*",
+    "*wang_iqe_natural_covariance_progress*"
+  ],
+  "num_experiments": 16,
+  "experiments": [
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed0",
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed1",
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed2",
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed3",
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed4",
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed5",
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed6",
+    "wang_iqe_directional_wang_iqe_natural_random_progress_seed7",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed0",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed1",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed2",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed3",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed4",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed5",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed6",
+    "wang_iqe_directional_wang_iqe_natural_covariance_progress_seed7"
+  ],
+  "num_skipped_completed": 0,
+  "skipped_completed": [],
+  "num_failures": 0,
+  "failures": []
+}

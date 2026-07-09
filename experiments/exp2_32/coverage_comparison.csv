@@ -1,0 +1,36 @@
+algorithm,step,mean_coverage,std_coverage,num_runs,mean_left_first_step,mean_right_first_step
+Covariance directions + progress reset,0.0,1.0,0.0,8.0,3102.0,3590.0
+Covariance directions + progress reset,20000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions + progress reset,100000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions + progress reset,200000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions + progress reset,300000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions + progress reset,400000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions + progress reset,500000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions,0.0,1.0,0.0,8.0,3102.0,3590.0
+Covariance directions,20000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions,100000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions,200000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions,300000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions,400000.0,32.0,0.0,8.0,3102.0,3590.0
+Covariance directions,500000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions + progress reset,0.0,1.0,0.0,8.0,3102.0,3590.0
+Random directions + progress reset,20000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions + progress reset,100000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions + progress reset,200000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions + progress reset,300000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions + progress reset,400000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions + progress reset,500000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions,0.0,1.0,0.0,8.0,3102.0,3590.0
+Random directions,20000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions,100000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions,200000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions,300000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions,400000.0,32.0,0.0,8.0,3102.0,3590.0
+Random directions,500000.0,32.0,0.0,8.0,3102.0,3590.0
+SUN,0.0,1.0,0.0,8.0,5084.0,2096.0
+SUN,20000.0,32.0,0.0,8.0,5084.0,2096.0
+SUN,100000.0,32.0,0.0,8.0,5084.0,2096.0
+SUN,200000.0,32.0,0.0,8.0,5084.0,2096.0
+SUN,300000.0,32.0,0.0,8.0,5084.0,2096.0
+SUN,400000.0,32.0,0.0,8.0,5084.0,2096.0
+SUN,500000.0,32.0,0.0,8.0,5084.0,2096.0

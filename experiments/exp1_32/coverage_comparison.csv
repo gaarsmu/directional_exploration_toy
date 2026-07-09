@@ -1,0 +1,36 @@
+algorithm,step,mean_coverage,std_coverage,num_runs,mean_left_first_step,mean_right_first_step
+Covariance directions + progress reset,0.0,1.0,0.0,8.0,25888.0,23744.0
+Covariance directions + progress reset,20000.0,24.25,1.1989578808281798,8.0,25888.0,23744.0
+Covariance directions + progress reset,100000.0,32.0,0.0,8.0,25888.0,23744.0
+Covariance directions + progress reset,200000.0,32.0,0.0,8.0,25888.0,23744.0
+Covariance directions + progress reset,300000.0,32.0,0.0,8.0,25888.0,23744.0
+Covariance directions + progress reset,400000.0,32.0,0.0,8.0,25888.0,23744.0
+Covariance directions + progress reset,500000.0,32.0,0.0,8.0,25888.0,23744.0
+Covariance directions,0.0,1.0,0.0,8.0,29432.0,48230.0
+Covariance directions,20000.0,24.25,1.1989578808281798,8.0,29432.0,48230.0
+Covariance directions,100000.0,31.875,0.33071891388307384,8.0,29432.0,48230.0
+Covariance directions,200000.0,32.0,0.0,8.0,29432.0,48230.0
+Covariance directions,300000.0,32.0,0.0,8.0,29432.0,48230.0
+Covariance directions,400000.0,32.0,0.0,8.0,29432.0,48230.0
+Covariance directions,500000.0,32.0,0.0,8.0,29432.0,48230.0
+Random directions + progress reset,0.0,1.0,0.0,8.0,24806.0,22568.0
+Random directions + progress reset,20000.0,24.25,1.1989578808281798,8.0,24806.0,22568.0
+Random directions + progress reset,100000.0,32.0,0.0,8.0,24806.0,22568.0
+Random directions + progress reset,200000.0,32.0,0.0,8.0,24806.0,22568.0
+Random directions + progress reset,300000.0,32.0,0.0,8.0,24806.0,22568.0
+Random directions + progress reset,400000.0,32.0,0.0,8.0,24806.0,22568.0
+Random directions + progress reset,500000.0,32.0,0.0,8.0,24806.0,22568.0
+Random directions,0.0,1.0,0.0,8.0,41770.0,47834.0
+Random directions,20000.0,24.25,1.1989578808281798,8.0,41770.0,47834.0
+Random directions,100000.0,31.75,0.4330127018922193,8.0,41770.0,47834.0
+Random directions,200000.0,32.0,0.0,8.0,41770.0,47834.0
+Random directions,300000.0,32.0,0.0,8.0,41770.0,47834.0
+Random directions,400000.0,32.0,0.0,8.0,41770.0,47834.0
+Random directions,500000.0,32.0,0.0,8.0,41770.0,47834.0
+SUN,0.0,1.0,0.0,8.0,20544.0,81331.2
+SUN,20000.0,24.25,1.7853571071357126,8.0,20544.0,81331.2
+SUN,100000.0,28.75,2.384848003542364,8.0,20544.0,81331.2
+SUN,200000.0,28.75,2.384848003542364,8.0,20544.0,81331.2
+SUN,300000.0,29.125,1.964529205687714,8.0,20544.0,81331.2
+SUN,400000.0,29.125,1.964529205687714,8.0,20544.0,81331.2
+SUN,500000.0,29.125,1.964529205687714,8.0,20544.0,81331.2

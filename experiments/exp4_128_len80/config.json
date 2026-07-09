@@ -1,0 +1,123 @@
+{
+  "description": "Compare standard IQE directional exploration and Wang-style state-action IQE directional exploration on the 128-state line with episode length 80. Both random and covariance direction selection use progress resets. Actions are random for 50k steps, learning starts at 10k steps, total training is 500k steps, and each method uses 8 seeds.",
+  "max_parallel": 8,
+  "quiet": true,
+  "shared_args": {
+    "n": 128,
+    "n_envs": 16,
+    "total_time_steps": 500000,
+    "warm_up_steps": 50000,
+    "learning_starts": 10000,
+    "episode_length": 80,
+    "n_eval": 100000,
+    "loss_report_steps": 1000,
+    "debug_batch_size": 256,
+    "buffer_size": 100000,
+    "train_batch_size": 256,
+    "hidden_dim": 128,
+    "encoding_dim": 8,
+    "learning_rate": 0.003,
+    "max_grad_norm": 1.0,
+    "max_q_value": 128,
+    "quiet": true
+  },
+  "algorithms": [
+    {
+      "name": "iqe_random_progress_seed{seed}",
+      "algorithm": "mrn",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "direction_selection": "random",
+        "track_direction_progress": true,
+        "value_architecture": "iqe",
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "encoding_layer_norm": true,
+        "representation_l2_weight": 0.0
+      }
+    },
+    {
+      "name": "iqe_covariance_progress_seed{seed}",
+      "algorithm": "mrn",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "direction_selection": "covariance",
+        "track_direction_progress": true,
+        "value_architecture": "iqe",
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "encoding_layer_norm": true,
+        "representation_l2_weight": 0.0,
+        "covariance_direction_candidates": 64,
+        "covariance_direction_eps": 0.001,
+        "covariance_direction_temperature": 0.0,
+        "covariance_direction_buffer_size": 4096,
+        "covariance_direction_min_buffer": 32
+      }
+    },
+    {
+      "name": "wang_iqe_random_progress_seed{seed}",
+      "algorithm": "wang_iqe_directional",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "direction_selection": "random",
+        "track_direction_progress": true,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "encoding_layer_norm": true,
+        "future_goal_fraction": 0.5
+      }
+    },
+    {
+      "name": "wang_iqe_covariance_progress_seed{seed}",
+      "algorithm": "wang_iqe_directional",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "direction_selection": "covariance",
+        "track_direction_progress": true,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "encoding_layer_norm": true,
+        "future_goal_fraction": 0.5,
+        "covariance_direction_candidates": 64,
+        "covariance_direction_eps": 0.001,
+        "covariance_direction_temperature": 0.0,
+        "covariance_direction_buffer_size": 4096,
+        "covariance_direction_min_buffer": 32
+      }
+    },
+    {
+      "name": "wang_iqe_natural_random_progress_seed{seed}",
+      "algorithm": "wang_iqe_directional",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "direction_selection": "random",
+        "direction_mode": "natural",
+        "track_direction_progress": true,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "encoding_layer_norm": true,
+        "future_goal_fraction": 0.5
+      }
+    },
+    {
+      "name": "wang_iqe_natural_covariance_progress_seed{seed}",
+      "algorithm": "wang_iqe_directional",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "direction_selection": "covariance",
+        "direction_mode": "natural",
+        "track_direction_progress": true,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "encoding_layer_norm": true,
+        "future_goal_fraction": 0.5,
+        "covariance_direction_candidates": 64,
+        "covariance_direction_eps": 0.001,
+        "covariance_direction_temperature": 0.0,
+        "covariance_direction_buffer_size": 4096,
+        "covariance_direction_min_buffer": 32
+      }
+    }
+  ]
+}

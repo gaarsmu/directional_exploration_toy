@@ -1,0 +1,142 @@
+{
+  "description": "Exp6 rooms5 OHE IQE-only comparison: single-goal vs matrix-future IQE training crossed with natural vs learned directions, plus ablations of one-step loss, train batch size, and random direction sampler. 8 seeds per variant. Total 1M steps, eval every 100k, no debug CSV batches.",
+  "quiet": true,
+  "max_parallel_cpu": 0,
+  "max_parallel_gpu": 2,
+  "gpu_devices": [
+    0,
+    1
+  ],
+  "rerun_completed": false,
+  "shared_args": {
+    "env_id": "Gym-Gridworlds/Rooms-Labyrinth-5x5-v0",
+    "agent": "wang_iqe",
+    "observation_type": "one_hot",
+    "encoder_architecture": "mlp",
+    "n_envs": 16,
+    "total_time_steps": 1000000,
+    "warm_up_steps": 50000,
+    "no_warmup_eval": true,
+    "learning_starts": 10000,
+    "n_eval": 100000,
+    "loss_report_steps": 1000,
+    "max_episode_steps": 100,
+    "room_grid_rows": 5,
+    "room_grid_cols": 5,
+    "debug_batch_size": 0,
+    "buffer_size": 100000,
+    "train_batch_size": 128,
+    "hidden_dim": 128,
+    "encoding_dim": 12,
+    "iqe_dim_per_component": 4,
+    "iqe_reduction": "maxmean",
+    "learning_rate": 0.003,
+    "max_grad_norm": 1.0,
+    "max_q_value": 100,
+    "encoding_layer_norm": true,
+    "future_goal_fraction": 0.5,
+    "iqe_future_goals_per_transition": 2,
+    "one_step_state_loss_weight": 1.0,
+    "direction_selection": "random",
+    "direction_update": "fixed",
+    "track_direction_progress": true,
+    "distance_eval_room_centers": true,
+    "distance_eval_max_states": 64,
+    "device": "auto",
+    "quiet": true
+  },
+  "algorithms": [
+    {
+      "name": "iqe_single_natural_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "single_goal",
+        "direction_mode": "natural"
+      }
+    },
+    {
+      "name": "iqe_single_learned_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "single_goal",
+        "direction_mode": "learned"
+      }
+    },
+    {
+      "name": "iqe_matrix_natural_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "matrix_future",
+        "direction_mode": "natural"
+      }
+    },
+    {
+      "name": "iqe_matrix_learned_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "matrix_future",
+        "direction_mode": "learned"
+      }
+    },
+    {
+      "name": "ablate_one_step_only_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "single_goal",
+        "direction_mode": "natural",
+        "one_step_state_loss_weight": 1.0,
+        "train_batch_size": 256,
+        "random_direction_sampler": "sign"
+      }
+    },
+    {
+      "name": "ablate_batch128_only_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "single_goal",
+        "direction_mode": "natural",
+        "one_step_state_loss_weight": 0.0,
+        "train_batch_size": 128,
+        "random_direction_sampler": "sign"
+      }
+    },
+    {
+      "name": "ablate_gauss_sampler_only_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "single_goal",
+        "direction_mode": "natural",
+        "one_step_state_loss_weight": 0.0,
+        "train_batch_size": 256,
+        "random_direction_sampler": "gauss"
+      }
+    },
+    {
+      "name": "ablate_all_three_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": {
+        "iqe_loss_mode": "single_goal",
+        "direction_mode": "natural",
+        "one_step_state_loss_weight": 1.0,
+        "train_batch_size": 128,
+        "random_direction_sampler": "gauss"
+      }
+    }
+  ]
+}
