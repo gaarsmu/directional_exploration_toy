@@ -64,6 +64,8 @@ experiments/*/*/
 !experiments/*/report_coverage_comparison.csv
 !experiments/*/room_coverage_comparison.png
 !experiments/*/batch_summary.json
+!experiments/*/collect_*comparison.py
+!experiments/*/room_center_distance_comparison.txt
 
 # Keep source notebooks unless explicitly placed in ignored output folders above.
 !*.ipynb
