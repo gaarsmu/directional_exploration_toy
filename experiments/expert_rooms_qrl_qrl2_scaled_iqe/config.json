@@ -1,0 +1,19 @@
+{
+  "description": "Repeat the expert-dataset QRL and QRL2 comparison with IQE capacity scaled by map size while preserving the original datasets and training setup.",
+  "dataset_seed": 0,
+  "training_seed": 0,
+  "encoding_dims": {
+    "rooms3": 16,
+    "rooms5": 32,
+    "rooms7": 64
+  },
+  "iqe_dim_per_component": 4,
+  "num_updates": 500000,
+  "batch_size_qrl": 256,
+  "batch_size_qrl2": 128,
+  "num_future_samples_qrl2": 4,
+  "loss_report_interval": 5000,
+  "eval_interval": 50000,
+  "dataset_dir": "datasets/gridworld_rooms_expert",
+  "results_dir": "experiments/expert_rooms_qrl_qrl2_scaled_iqe/results"
+}

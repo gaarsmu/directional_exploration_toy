@@ -99,10 +99,29 @@ def infer_algorithm(run_dir: Path) -> str:
             algorithm = "QRL directional"
             qrl_direction_mode = args.get("qrl-direction-mode", "learned")
             algorithm += f" {qrl_direction_mode}"
-            if args.get("observation-type") == "bev":
-                algorithm += " BEV"
+            observation_type = args.get("observation-type", "one_hot")
+            observation_label = {
+                "bev": "BEV",
+                "coord": "coord",
+                "one_hot": "OHE",
+            }.get(str(observation_type), str(observation_type))
+            algorithm += f" {observation_label}"
+            algorithm += update_suffix
+            return algorithm
+        if args.get("agent") == "td_iqe_v2":
+            direction_selection = args.get("direction-selection", "random")
+            direction_mode = args.get("direction-mode", "learned")
+            algorithm = "TD-IQE v2"
+            if direction_selection == "covariance":
+                algorithm += " covariance"
             else:
-                algorithm += " OHE"
+                algorithm += " random"
+            if direction_mode == "natural":
+                algorithm += " + natural"
+            else:
+                algorithm += " + learned"
+            if bool(args.get("track-direction-progress", False)):
+                algorithm += " + progress reset"
             algorithm += update_suffix
             return algorithm
         direction_selection = args.get("direction-selection", "random")
@@ -124,11 +143,27 @@ def infer_algorithm(run_dir: Path) -> str:
         if bool(args.get("track-direction-progress", False)):
             algorithm += " + progress reset"
         algorithm += update_suffix
-        if run_dir.name.startswith("wang_iqe_gridworld_ablate_"):
+        ablation_names = {
+            "baseline_old_like": "baseline old-like",
+            "one_step_only": "one-step only",
+            "batch128_only": "batch128 only",
+            "gauss_sampler_only": "gauss sampler only",
+            "all_three": "all three",
+        }
+        ablation_name = next(
+            (
+                label
+                for marker, label in ablation_names.items()
+                if marker in run_dir.name
+            ),
+            None,
+        )
+        if ablation_name is not None or run_dir.name.startswith("wang_iqe_gridworld_ablate_"):
             one_step = args.get("one-step-state-loss-weight", "default")
             batch_size = args.get("train-batch-size", "default")
             sampler = args.get("random-direction-sampler", "default")
-            algorithm += f" [one={one_step}, B={batch_size}, sampler={sampler}]"
+            prefix = f" {ablation_name}" if ablation_name is not None else ""
+            algorithm += f"{prefix} [one={one_step}, B={batch_size}, sampler={sampler}]"
         return algorithm
     if script.endswith("run_wang_iqe_pointmaze_experiment.py"):
         direction_selection = args.get("direction-selection", "random")

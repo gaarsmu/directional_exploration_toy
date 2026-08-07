@@ -1,0 +1,133 @@
+{
+  "description": "Exp7 rooms5 coord: compare TD-IQE directional, QRL directional, and SUN ratio_check_future_v2 on Rooms-Labyrinth-5x5-v0 with normalized coordinate observations. 8 seeds each. Total 1M steps, 50k random warm-up, learning starts at 10k, episode length 100. SUN writes intermediate coverage/report CSVs so partial timeout results are plottable.",
+  "quiet": true,
+  "max_parallel_cpu": 8,
+  "max_parallel_gpu": 2,
+  "gpu_devices": [
+    0,
+    1
+  ],
+  "rerun_completed": false,
+  "shared_args": {
+    "env_id": "Gym-Gridworlds/Rooms-Labyrinth-5x5-v0",
+    "total_time_steps": 1000000,
+    "warm_up_steps": 50000,
+    "learning_starts": 10000,
+    "n_eval": 100000,
+    "loss_report_steps": 1000,
+    "max_episode_steps": 100,
+    "room_grid_rows": 5,
+    "room_grid_cols": 5,
+    "quiet": true
+  },
+  "algorithms": [
+    {
+      "name": "td_iqe_coord_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "args": {
+        "agent": "wang_iqe",
+        "observation_type": "coord",
+        "encoder_architecture": "mlp",
+        "n_envs": 16,
+        "debug_batch_size": 0,
+        "buffer_size": 100000,
+        "train_batch_size": 256,
+        "hidden_dim": 128,
+        "encoding_dim": 12,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "learning_rate": 0.003,
+        "max_grad_norm": 1.0,
+        "max_q_value": 100,
+        "encoding_layer_norm": true,
+        "future_goal_fraction": 0.5,
+        "iqe_loss_mode": "single_goal",
+        "one_step_state_loss_weight": 1.0,
+        "direction_mode": "natural",
+        "direction_selection": "random",
+        "track_direction_progress": true,
+        "distance_eval_room_centers": true,
+        "distance_eval_max_states": 64,
+        "device": "auto"
+      }
+    },
+    {
+      "name": "qrl_coord_seed{seed}",
+      "algorithm": "wang_iqe_gridworld",
+      "resource_type": "gpu",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "args": {
+        "agent": "qrl_directional",
+        "observation_type": "coord",
+        "encoder_architecture": "mlp",
+        "n_envs": 16,
+        "debug_batch_size": 0,
+        "buffer_size": 100000,
+        "train_batch_size": 256,
+        "hidden_dim": 128,
+        "encoding_dim": 12,
+        "iqe_dim_per_component": 4,
+        "iqe_reduction": "maxmean",
+        "learning_rate": 0.003,
+        "max_grad_norm": 1.0,
+        "encoding_layer_norm": true,
+        "qrl_direction_mode": "learned",
+        "qrl_direction_weight": 1.0,
+        "qrl_dynamics_weight": 0.0,
+        "qrl_local_cost": 1.0,
+        "qrl_epsilon": 0.05,
+        "qrl_lagrange_init": 0.01,
+        "qrl_global_push_offset": 15.0,
+        "qrl_global_push_beta": 0.1,
+        "direction_selection": "random",
+        "track_direction_progress": true,
+        "distance_eval_room_centers": true,
+        "distance_eval_max_states": 64,
+        "device": "auto"
+      }
+    },
+    {
+      "name": "sun_coord_seed{seed}",
+      "algorithm": "sun_tabular_gridworld",
+      "resource_type": "cpu",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "args": {
+        "observation_type": "coord",
+        "encoder_architecture": "mlp",
+        "sun_config": "sun_ratio_check_future_v2",
+        "device": "cpu",
+        "progress_interval": 1000,
+        "buffer_size": 1000000
+      }
+    }
+  ]
+}

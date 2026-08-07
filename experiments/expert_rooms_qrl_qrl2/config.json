@@ -1,0 +1,11 @@
+{
+  "description": "Train standard QRL and trajectory-matrix QRL2 on seeded optimal-path datasets for the 3x3, 5x5, and 7x7 rooms maps. Compare OHE, coordinate, and BEV observations.",
+  "dataset_seed": 0,
+  "training_seed": 0,
+  "num_updates": 500000,
+  "batch_size_qrl": 256,
+  "batch_size_qrl2": 128,
+  "num_future_samples_qrl2": 4,
+  "loss_report_interval": 5000,
+  "eval_interval": 50000
+}

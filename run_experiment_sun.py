@@ -44,7 +44,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lambda-visit", type=float, default=0.95)
     parser.add_argument("--learning-rate", type=float, default=1e-3)
     parser.add_argument("--hidden-size", type=int, default=64)
-    parser.add_argument("--observation-type", choices=("one_hot", "bev"), default="one_hot")
+    parser.add_argument("--observation-type", choices=("one_hot", "bev", "coord"), default="one_hot")
     parser.add_argument("--encoder-architecture", choices=("mlp", "conv"), default=None)
     parser.add_argument("--dropout-p", type=float, default=0.1)
     parser.add_argument("--max-grad-norm", type=float, default=1.0)
@@ -106,8 +106,35 @@ def resolve_sun_device(device: str) -> str:
 def make_env(args: argparse.Namespace):
     import gym_gridworlds  # noqa: F401  # registers Gym-Gridworlds environments
     import gymnasium as gym
+    from gymnasium import ObservationWrapper
+    from gymnasium.spaces import Box
     from gym_gridworlds.observation_wrappers import MatrixWrapper
     from gymnasium.wrappers import FlattenObservation
+
+    class NormalizedCellCenterWrapper(ObservationWrapper):
+        """Convert tabular state ids to normalized cell-center coordinates."""
+
+        def __init__(self, env):
+            super().__init__(env)
+            self.height, self.width = self.env.unwrapped.grid.shape
+            self.observation_space = Box(
+                low=np.zeros(2, dtype=np.float32),
+                high=np.ones(2, dtype=np.float32),
+                shape=(2,),
+                dtype=np.float32,
+            )
+
+        def observation(self, obs):
+            obs_array = np.asarray(obs)
+            state = int(obs_array) if obs_array.ndim == 0 else int(obs_array.argmax())
+            row, col = np.unravel_index(state, (self.height, self.width))
+            return np.asarray(
+                [
+                    (float(col) + 0.5) / float(self.width),
+                    (float(row) + 0.5) / float(self.height),
+                ],
+                dtype=np.float32,
+            )
 
     if args.observation_type == "bev":
         env = gym.make(
@@ -116,6 +143,14 @@ def make_env(args: argparse.Namespace):
             observation_type="bev",
         )
         return FlattenObservation(env)
+
+    if args.observation_type == "coord":
+        env = gym.make(
+            args.env_id,
+            max_episode_steps=args.max_episode_steps,
+            observation_type="state",
+        )
+        return NormalizedCellCenterWrapper(env)
 
     env = gym.make(
         args.env_id,
@@ -265,22 +300,40 @@ def make_sun_components(args: argparse.Namespace, env):
         def update(self, obs=None, act=None):
             return super().update(self._state_index(obs), act)
 
-    count = (
-        BEVGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
-        if args.observation_type == "bev"
-        else tabular_count(env)
-    )
+    class CoordGridworldCount(CountTable):
+        def _state_index(self, obs):
+            obs = np.asarray(obs, dtype=np.float32)
+            flat_obs = obs.reshape(-1, 2)
+            height, width = env.unwrapped.grid.shape
+            cols = np.clip(np.floor(flat_obs[:, 0] * width).astype(np.int64), 0, width - 1)
+            rows = np.clip(np.floor(flat_obs[:, 1] * height).astype(np.int64), 0, height - 1)
+            states = rows * width + cols
+            return states.reshape(obs.shape[:-1])
+
+        def __call__(self, obs=None, act=None):
+            if obs is None:
+                return super().__call__()
+            return super().__call__(self._state_index(obs), act)
+
+        def update(self, obs=None, act=None):
+            return super().update(self._state_index(obs), act)
+
+    if args.observation_type == "bev":
+        count = BEVGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
+    elif args.observation_type == "coord":
+        count = CoordGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
+    else:
+        count = tabular_count(env)
     critic.visit_count = count
-    actor.goal_count = (
-        BEVGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
-        if args.observation_type == "bev"
-        else tabular_count(env)
-    )
-    actor.goal_reached_count = (
-        BEVGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
-        if args.observation_type == "bev"
-        else tabular_count(env)
-    )
+    if args.observation_type == "bev":
+        actor.goal_count = BEVGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
+        actor.goal_reached_count = BEVGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
+    elif args.observation_type == "coord":
+        actor.goal_count = CoordGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
+        actor.goal_reached_count = CoordGridworldCount(env.unwrapped.grid.size, env.unwrapped.action_space.n)
+    else:
+        actor.goal_count = tabular_count(env)
+        actor.goal_reached_count = tabular_count(env)
 
     replay_memory = src.replay_memory.ReplayMemory(
         min_size=learning_starts,
@@ -331,6 +384,17 @@ def state_index_from_flat_matrix_obs(obs: np.ndarray) -> int:
     if obs.ndim == 1 and obs.shape[0] % 8 == 0:
         return int(obs[7::8].argmax())
     return int(obs.argmax())
+
+
+def state_index_from_obs(obs: np.ndarray, grid_shape: tuple[int, int], observation_type: str) -> int:
+    obs = np.asarray(obs)
+    if observation_type == "coord":
+        height, width = grid_shape
+        flat = obs.reshape(-1)
+        col = int(np.clip(np.floor(float(flat[0]) * width), 0, width - 1))
+        row = int(np.clip(np.floor(float(flat[1]) * height), 0, height - 1))
+        return row * width + col
+    return state_index_from_flat_matrix_obs(obs)
 
 
 def scalarize_stats(stats: dict[str, Any]) -> dict[str, float]:
@@ -487,14 +551,14 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
         critic_rng = np.random.default_rng(episode_seed)
         obs, _ = env.reset(seed=episode_seed)
         actor.reset_episode(seed=episode_seed, obs=obs)
-        state_index = state_index_from_flat_matrix_obs(obs)
+        state_index = state_index_from_obs(obs, grid_shape, args.observation_type)
         total_visits.reshape(-1)[state_index] += 1
         report_visits.reshape(-1)[state_index] += 1
 
         while collected_steps < args.total_time_steps:
             action = actor(obs, actor_rng, replay_memory=replay_memory)
             next_obs, reward, terminated, truncated, _ = env.step(action)
-            next_state_index = state_index_from_flat_matrix_obs(next_obs)
+            next_state_index = state_index_from_obs(next_obs, grid_shape, args.observation_type)
             total_visits.reshape(-1)[next_state_index] += 1
             report_visits.reshape(-1)[next_state_index] += 1
 

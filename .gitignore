@@ -27,6 +27,9 @@ model.*
 checkpoint*
 params_*.pkl
 
+# Generated coordinate datasets and reusable planner caches
+datasets/
+
 # Debug / high-volume per-run artifacts
 debug_batch_step_*.csv
 distances_step_*.png

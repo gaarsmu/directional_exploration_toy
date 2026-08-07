@@ -36,8 +36,8 @@ class GridworldVectorEnv:
         self.env_id = env_id
         self.n_envs = n_envs
         self.device = torch.device(device)
-        if observation_type not in ("one_hot", "bev", "state"):
-            raise ValueError("observation_type must be 'one_hot', 'bev', or 'state'.")
+        if observation_type not in ("one_hot", "bev", "state", "coord"):
+            raise ValueError("observation_type must be 'one_hot', 'bev', 'state', or 'coord'.")
         self.observation_type = observation_type
         self.env_kwargs = dict(env_kwargs or {})
         if max_episode_steps is not None:
@@ -56,10 +56,13 @@ class GridworldVectorEnv:
         self.grid_shape = tuple(self.envs[0].unwrapped.grid.shape)
         if observation_type == "one_hot":
             self.observation_shape = (self.n_states,)
+        elif observation_type == "coord":
+            self.observation_shape = (2,)
         elif observation_type == "state":
             self.observation_shape = (1,)
         else:
             self.observation_shape = tuple(self.envs[0].observation_space.shape)
+        self.observation_dim = int(np.prod(self.observation_shape))
         self.reachable_mask = torch.as_tensor(
             self.envs[0].unwrapped.grid_reachable.reshape(-1),
             dtype=torch.bool,
@@ -135,7 +138,7 @@ class GridworldVectorEnv:
 
     def observe(self) -> torch.Tensor:
         if self.observations is None:
-            return self._one_hot(self.states)
+            return self.observations_for_states(self.states)
         return self.observations
 
     def _format_observations(
@@ -145,6 +148,8 @@ class GridworldVectorEnv:
     ) -> torch.Tensor:
         if self.observation_type == "one_hot":
             return self._one_hot(states)
+        if self.observation_type == "coord":
+            return self._coords(states)
         if self.observation_type == "state":
             return states.float().reshape(-1, 1)
         return torch.as_tensor(np.stack(observations), dtype=torch.float32, device=self.device)
@@ -152,10 +157,21 @@ class GridworldVectorEnv:
     def _one_hot(self, states: torch.Tensor) -> torch.Tensor:
         return torch.nn.functional.one_hot(states, num_classes=self.n_states).float()
 
+    def _coords(self, states: torch.Tensor) -> torch.Tensor:
+        states = states.to(self.device, dtype=torch.long).reshape(-1)
+        rows = torch.div(states, self.grid_shape[1], rounding_mode="floor").float()
+        cols = torch.remainder(states, self.grid_shape[1]).float()
+        height, width = self.grid_shape
+        x = (cols + 0.5) / float(width)
+        y = (rows + 0.5) / float(height)
+        return torch.stack((x, y), dim=-1)
+
     def observations_for_states(self, states: torch.Tensor) -> torch.Tensor:
         states = states.to(self.device, dtype=torch.long).reshape(-1)
         if self.observation_type == "one_hot":
             return self._one_hot(states)
+        if self.observation_type == "coord":
+            return self._coords(states)
         if self.observation_type == "state":
             return states.float().reshape(-1, 1)
 

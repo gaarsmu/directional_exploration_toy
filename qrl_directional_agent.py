@@ -37,6 +37,7 @@ class QRLDirectionalAgent(BaseAgent):
         qrl_local_cost: float = 1.0,
         qrl_epsilon: float = 0.05,
         qrl_lagrange_init: float = 0.01,
+        qrl_lagrange_parameterization: str = "softplus",
         qrl_global_push_offset: float = 15.0,
         qrl_global_push_beta: float = 0.1,
         qrl_dynamics_weight: float = 0.1,
@@ -69,6 +70,8 @@ class QRLDirectionalAgent(BaseAgent):
             raise ValueError("max_grad_norm must be positive or None.")
         if qrl_local_cost <= 0 or qrl_epsilon <= 0 or qrl_lagrange_init <= 0:
             raise ValueError("QRL local cost, epsilon, and lagrange init must be positive.")
+        if qrl_lagrange_parameterization not in ("softplus", "exp"):
+            raise ValueError("qrl_lagrange_parameterization must be 'softplus' or 'exp'.")
         if qrl_global_push_beta <= 0 or qrl_dynamics_weight < 0:
             raise ValueError("QRL global push beta must be positive and dynamics weight nonnegative.")
         if qrl_direction_mode not in ("learned", "dynamics"):
@@ -88,6 +91,7 @@ class QRLDirectionalAgent(BaseAgent):
         self.encoding_layer_norm = encoding_layer_norm
         self.qrl_local_cost = qrl_local_cost
         self.qrl_epsilon = qrl_epsilon
+        self.qrl_lagrange_parameterization = qrl_lagrange_parameterization
         self.qrl_global_push_offset = qrl_global_push_offset
         self.qrl_global_push_beta = qrl_global_push_beta
         self.qrl_dynamics_weight = qrl_dynamics_weight
@@ -120,9 +124,12 @@ class QRLDirectionalAgent(BaseAgent):
             torch.nn.LeakyReLU(),
             torch.nn.Linear(hidden_dim, encoding_dim),
         )
-        self.raw_lagrange = torch.nn.Parameter(
-            torch.tensor(_softplus_inverse(qrl_lagrange_init), dtype=torch.float32)
+        raw_lagrange_init = (
+            _softplus_inverse(qrl_lagrange_init)
+            if qrl_lagrange_parameterization == "softplus"
+            else float(torch.log(torch.tensor(qrl_lagrange_init)))
         )
+        self.raw_lagrange = torch.nn.Parameter(torch.tensor(raw_lagrange_init, dtype=torch.float32))
         self.to(device)
         self.optimizer = torch.optim.Adam(self.parameters(), lr=learning_rate)
 
@@ -141,6 +148,8 @@ class QRLDirectionalAgent(BaseAgent):
 
     @property
     def lagrange_multiplier(self) -> torch.Tensor:
+        if self.qrl_lagrange_parameterization == "exp":
+            return torch.exp(self.raw_lagrange)
         return F.softplus(self.raw_lagrange)
 
     def encode_state(self, observations: torch.Tensor) -> torch.Tensor:

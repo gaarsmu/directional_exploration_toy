@@ -25,11 +25,16 @@ from run_mrn_experiment import (
 )
 from wang_iqe_directional_agent import WangIQEDirectionalAgent
 from qrl_directional_agent import QRLDirectionalAgent
+from td_iqe_v2_directional_agent import TDIQEV2DirectionalAgent
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--agent", choices=("wang_iqe", "qrl_directional"), default="wang_iqe")
+    parser.add_argument(
+        "--agent",
+        choices=("wang_iqe", "qrl_directional", "td_iqe_v2"),
+        default="wang_iqe",
+    )
     parser.add_argument("--env-id", type=str, default="Gym-Gridworlds/FourRooms-13x13-v0")
     parser.add_argument("--n-envs", type=int, default=16)
     parser.add_argument("--total-time-steps", type=int, default=100_000)
@@ -46,7 +51,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--train-batch-size", type=int, default=128)
     parser.add_argument("--hidden-dim", type=int, default=128)
     parser.add_argument("--encoding-dim", type=int, default=8)
-    parser.add_argument("--observation-type", choices=("one_hot", "bev"), default="one_hot")
+    parser.add_argument("--observation-type", choices=("one_hot", "bev", "coord"), default="one_hot")
     parser.add_argument("--encoder-architecture", choices=("mlp", "conv"), default=None)
     parser.add_argument("--iqe-dim-per-component", type=int, default=4)
     parser.add_argument("--iqe-reduction", choices=("sum", "maxmean"), default="maxmean")
@@ -66,6 +71,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--qrl-dynamics-weight", type=float, default=0.1)
     parser.add_argument("--qrl-direction-mode", choices=("learned", "dynamics"), default="learned")
     parser.add_argument("--qrl-direction-weight", type=float, default=1.0)
+    parser.add_argument("--td-iqe-v2-local-cost", type=float, default=1.0)
+    parser.add_argument("--td-iqe-v2-local-epsilon", type=float, default=0.05)
+    parser.add_argument("--td-iqe-v2-lagrange-init", type=float, default=0.01)
+    parser.add_argument("--td-iqe-v2-target-tau", type=float, default=0.005)
+    parser.add_argument("--td-iqe-v2-smooth-l1-beta", type=float, default=0.1)
     parser.add_argument("--direction-mode", choices=("learned", "natural"), default="natural")
     parser.add_argument("--action-temperature", type=float, default=0.0)
     parser.add_argument("--direction-noise", type=float, default=0.0)
@@ -482,7 +492,7 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
     if encoder_architecture is None:
         encoder_architecture = "conv" if args.observation_type == "bev" else "mlp"
     common_agent_kwargs = {
-        "observation_dim": env.n_states,
+        "observation_dim": env.observation_dim,
         "num_actions": env.num_actions,
         "n_envs": args.n_envs,
         "observation_shape": env.observation_shape,
@@ -511,6 +521,25 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
             qrl_direction_mode=args.qrl_direction_mode,
             qrl_direction_weight=args.qrl_direction_weight,
         )
+    elif args.agent == "td_iqe_v2":
+        effective_max_q_value = (
+            float(args.max_episode_steps)
+            if args.max_episode_steps is not None
+            else float(args.max_q_value or env.n_states)
+        )
+        agent = TDIQEV2DirectionalAgent(
+            **common_agent_kwargs,
+            max_q_value=effective_max_q_value,
+            future_goal_fraction=args.future_goal_fraction,
+            iqe_future_goals_per_transition=args.iqe_future_goals_per_transition,
+            one_step_state_loss_weight=args.one_step_state_loss_weight,
+            direction_mode=args.direction_mode,
+            td_smooth_l1_beta=args.td_iqe_v2_smooth_l1_beta,
+            local_cost=args.td_iqe_v2_local_cost,
+            local_epsilon=args.td_iqe_v2_local_epsilon,
+            lagrange_init=args.td_iqe_v2_lagrange_init,
+            target_tau=args.td_iqe_v2_target_tau,
+        )
     else:
         effective_max_q_value = (
             float(args.max_episode_steps)
@@ -527,7 +556,7 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
             direction_mode=args.direction_mode,
         )
     agent_init = {
-        "observation_dim": env.n_states,
+        "observation_dim": env.observation_dim,
         "num_actions": env.num_actions,
         "n_envs": args.n_envs,
         "observation_shape": env.observation_shape,
@@ -554,6 +583,21 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
                 "qrl_dynamics_weight": args.qrl_dynamics_weight,
                 "qrl_direction_mode": args.qrl_direction_mode,
                 "qrl_direction_weight": args.qrl_direction_weight,
+            }
+        )
+    elif args.agent == "td_iqe_v2":
+        agent_init.update(
+            {
+                "max_q_value": effective_max_q_value,
+                "future_goal_fraction": args.future_goal_fraction,
+                "iqe_future_goals_per_transition": args.iqe_future_goals_per_transition,
+                "one_step_state_loss_weight": args.one_step_state_loss_weight,
+                "direction_mode": args.direction_mode,
+                "td_smooth_l1_beta": args.td_iqe_v2_smooth_l1_beta,
+                "local_cost": args.td_iqe_v2_local_cost,
+                "local_epsilon": args.td_iqe_v2_local_epsilon,
+                "lagrange_init": args.td_iqe_v2_lagrange_init,
+                "target_tau": args.td_iqe_v2_target_tau,
             }
         )
     else:
@@ -976,14 +1020,37 @@ def run_experiment(args: argparse.Namespace) -> dict[str, Any]:
         "random_direction_sampler": args.random_direction_sampler,
         "direction_update": args.direction_update,
         "direction_mode": args.direction_mode,
-        "iqe_loss_mode": args.iqe_loss_mode if args.agent == "wang_iqe" else None,
+        "iqe_loss_mode": (
+            "single_goal" if args.agent == "td_iqe_v2"
+            else args.iqe_loss_mode if args.agent == "wang_iqe"
+            else None
+        ),
         "iqe_future_goals_per_transition": (
-            args.iqe_future_goals_per_transition if args.agent == "wang_iqe" else None
+            args.iqe_future_goals_per_transition
+            if args.agent in ("wang_iqe", "td_iqe_v2")
+            else None
         ),
         "one_step_state_loss_weight": (
-            args.one_step_state_loss_weight if args.agent == "wang_iqe" else None
+            args.one_step_state_loss_weight
+            if args.agent in ("wang_iqe", "td_iqe_v2")
+            else None
         ),
         "qrl_direction_mode": args.qrl_direction_mode if args.agent == "qrl_directional" else None,
+        "td_iqe_v2_local_cost": (
+            args.td_iqe_v2_local_cost if args.agent == "td_iqe_v2" else None
+        ),
+        "td_iqe_v2_local_epsilon": (
+            args.td_iqe_v2_local_epsilon if args.agent == "td_iqe_v2" else None
+        ),
+        "td_iqe_v2_lagrange_init": (
+            args.td_iqe_v2_lagrange_init if args.agent == "td_iqe_v2" else None
+        ),
+        "td_iqe_v2_target_tau": (
+            args.td_iqe_v2_target_tau if args.agent == "td_iqe_v2" else None
+        ),
+        "td_iqe_v2_smooth_l1_beta": (
+            args.td_iqe_v2_smooth_l1_beta if args.agent == "td_iqe_v2" else None
+        ),
         "observation_type": args.observation_type,
         "encoder_architecture": encoder_architecture,
         "direction_progress_resets": direction_progress_resets,
